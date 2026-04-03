@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S.G APK - Download Free MOD APKs</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #7c3aed;
+    --primary2: #a855f7;
+    --accent: #06b6d4;
+    --bg: #0a0a0f;
+    --bg2: #13131a;
+    --card: #1a1a25;
+    --border: rgba(255,255,255,0.08);
+    --text: #f0f0ff;
+    --muted: #7070a0;
+    --green: #22c55e;
+    --orange: #f97316;
+    --red: #ef4444;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* ===== LOADING ===== */
+  #loadingScreen {
+    position: fixed; inset: 0;
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 16px;
+    z-index: 9999;
+  }
+  .loader-icon { font-size: 48px; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.2);} }
+  .loader-text { font-size: 14px; color: var(--muted); font-weight: 600; }
+
+  /* ===== MAIN SITE ===== */
+  #mainSite { display: none; }
+
+  header {
+    background: linear-gradient(135deg, #1a0a35 0%, #0a1535 100%);
+    border-bottom: 2px solid var(--primary);
+    padding: 0 16px;
+    position: sticky; top: 0; z-index: 50;
+    box-shadow: 0 4px 30px rgba(124,58,237,0.3);
+  }
+  .header-inner { display: flex; align-items: center; gap: 12px; padding: 14px 0; }
+  .logo-wrap { display: flex; align-items: center; gap: 10px; flex: 1; }
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; box-shadow: 0 0 20px rgba(124,58,237,0.5);
+  }
+  .logo-title { font-size: 20px; font-weight: 800; color: white; line-height: 1; }
+  .logo-title span { color: #a78bfa; }
+  .logo-sub { font-size: 11px; color: var(--muted); font-weight: 400; }
+  .admin-link {
+    background: rgba(124,58,237,0.2); border: 1px solid rgba(124,58,237,0.4);
+    color: #a78bfa; padding: 7px 12px; border-radius: 8px;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #1a0a35 0%, #0a1535 60%, #001a1a 100%);
+    padding: 24px 16px 20px; text-align: center; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%); width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.3);
+    color: #a78bfa; font-size: 11px; font-weight: 600;
+    padding: 4px 12px; border-radius: 20px; margin-bottom: 12px;
+  }
+  .hero h2 { font-size: 22px; font-weight: 800; color: white; margin-bottom: 6px; line-height: 1.3; }
+  .hero p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+  .hero-stats { display: flex; justify-content: center; gap: 24px; }
+  .hstat { text-align: center; }
+  .hstat-n { font-size: 18px; font-weight: 800; color: #a78bfa; }
+  .hstat-l { font-size: 11px; color: var(--muted); }
+
+  .search-wrap { padding: 14px 16px; background: var(--bg2); border-bottom: 1px solid var(--border); }
+  .search-box {
+    display: flex; background: var(--card);
+    border: 1px solid rgba(124,58,237,0.3); border-radius: 12px; overflow: hidden;
+  }
+  .search-box input {
+    flex: 1; background: none; border: none; padding: 11px 14px;
+    color: var(--text); font-size: 14px; font-family: 'Poppins', sans-serif; outline: none;
+  }
+  .search-box input::placeholder { color: var(--muted); }
+  .search-box button { background: var(--primary); border: none; padding: 11px 16px; font-size: 16px; cursor: pointer; color: white; }
+
+  .apps-section { padding: 16px; }
+  .sec-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .sec-title h3 { font-size: 15px; font-weight: 700; color: white; display: flex; align-items: center; gap: 6px; }
+  .app-count { background: var(--primary); color: white; font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
+
+  .app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .app-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden; cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .app-card:active { transform: scale(0.97); border-color: var(--primary); }
+  .card-thumb {
+    height: 100px; display: flex; align-items: center; justify-content: center;
+    position: relative; background: linear-gradient(135deg, #1a0a35, #0a1535);
+  }
+  .card-thumb img { width: 70px; height: 70px; border-radius: 16px; object-fit: cover; }
+  .card-thumb .emoji-icon { font-size: 50px; }
+  .card-badges { position: absolute; top: 8px; left: 8px; display: flex; gap: 4px; }
+  .badge { font-size: 9px; padding: 2px 6px; border-radius: 5px; font-weight: 700; text-transform: uppercase; }
+  .b-mod { background: var(--primary); color: white; }
+  .b-new { background: var(--green); color: white; }
+  .b-hot { background: var(--orange); color: white; }
+  .b-free { background: var(--accent); color: #001a1a; }
+  .card-body { padding: 10px; }
+  .card-name { font-size: 13px; font-weight: 700; color: white; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-cat { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .card-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .card-rating { font-size: 11px; color: #fbbf24; }
+  .card-size { font-size: 11px; color: var(--muted); }
+  .card-dl-btn {
+    display: block; background: linear-gradient(90deg, var(--primary), var(--primary2));
+    color: white; text-align: center; padding: 8px; font-size: 12px;
+    font-weight: 700; border-radius: 8px; border: none; cursor: pointer;
+    width: 100%; font-family: 'Poppins', sans-serif;
+  }
+
+  .empty-state { text-align: center; padding: 40px 20px; color: var(--muted); grid-column: 1 / -1; }
+  .empty-state .empty-icon { font-size: 48px; margin-bottom: 12px; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+    z-index: 200; align-items: flex-end; justify-content: center;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 24px 24px 0 0; padding: 20px 20px 36px;
+    width: 100%; max-width: 500px; animation: slideUp 0.3s ease;
+    max-height: 90vh; overflow-y: auto;
+  }
+  @keyframes slideUp { from{transform:translateY(100%);} to{transform:translateY(0);} }
+  .modal-handle { width: 40px; height: 4px; background: rgba(255,255,255,0.2); border-radius: 2px; margin: 0 auto 16px; }
+  .modal-header { display: flex; gap: 14px; align-items: center; margin-bottom: 16px; }
+  .modal-icon {
+    width: 60px; height: 60px; border-radius: 16px; display: flex;
+    align-items: center; justify-content: center; font-size: 32px;
+    background: linear-gradient(135deg, #1a0a35, #0a1535); flex-shrink: 0;
+  }
+  .modal-icon img { width: 100%; height: 100%; border-radius: 16px; object-fit: cover; }
+  .modal-app-name { font-size: 18px; font-weight: 800; color: white; }
+  .modal-app-desc { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+  .modal-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 16px; }
+  .mstat { background: rgba(255,255,255,0.05); border-radius: 10px; padding: 10px 6px; text-align: center; }
+  .mstat-val { font-size: 13px; font-weight: 700; color: #a78bfa; }
+  .mstat-key { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+  .extra-links { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .extra-link-btn {
+    display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+    border-radius: 10px; font-size: 13px; font-weight: 600;
+    text-decoration: none; color: white; transition: opacity 0.2s;
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+  }
+
+  .unlock-box {
+    background: rgba(124,58,237,0.08); border: 1px solid rgba(124,58,237,0.2);
+    border-radius: 14px; padding: 14px; margin-bottom: 14px;
+  }
+  .unlock-title { font-size: 14px; font-weight: 700; color: #a78bfa; margin-bottom: 10px; }
+  .social-btns { display: flex; flex-direction: column; gap: 8px; }
+  .social-btn {
+    display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+    border-radius: 10px; font-size: 13px; font-weight: 600;
+    text-decoration: none; color: white;
+  }
+  .s-tg { background: #229ED9; }
+  .s-yt { background: #FF0000; }
+  .s-ig { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+  .social-btn .s-icon { font-size: 18px; }
+  .social-btn .s-text { flex: 1; }
+
+  .dl-main-btn {
+    width: 100%; background: linear-gradient(135deg, var(--primary), var(--primary2));
+    color: white; border: none; padding: 14px; border-radius: 12px;
+    font-size: 15px; font-weight: 700; cursor: pointer; font-family: 'Poppins', sans-serif;
+    box-shadow: 0 4px 20px rgba(124,58,237,0.4);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .close-modal {
+    width: 100%; background: transparent; color: var(--muted);
+    border: 1px solid var(--border); padding: 11px; border-radius: 10px;
+    font-size: 13px; cursor: pointer; margin-top: 10px; font-family: 'Poppins', sans-serif;
+  }
+
+  footer { text-align: center; padding: 20px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--border); margin-top: 10px; }
+  .spacer { height: 20px; }
+
+  /* ===== ADMIN ===== */
+  #adminContainer { display: none; }
+
+  .login-screen {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 20px; background: linear-gradient(135deg, #0a0a0f 0%, #1a0a35 50%, #0a1535 100%);
+  }
+  .login-box {
+    background: var(--card); border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 20px; padding: 32px 24px; width: 100%; max-width: 360px; text-align: center;
+  }
+  .login-logo {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-radius: 18px; display: flex; align-items: center; justify-content: center;
+    font-size: 32px; margin: 0 auto 16px; box-shadow: 0 0 30px rgba(124,58,237,0.4);
+  }
+  .login-box h2 { font-size: 20px; font-weight: 800; color: white; margin-bottom: 4px; }
+  .login-box p { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+  .login-input {
+    width: 100%; background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 14px; color: var(--text);
+    font-size: 14px; font-family: 'Poppins', sans-serif; outline: none;
+    margin-bottom: 10px; text-align: center; letter-spacing: 3px;
+  }
+  .login-input:focus { border-color: var(--primary); }
+  .login-btn {
+    width: 100%; background: linear-gradient(135deg, var(--primary), var(--primary2));
+    color: white; border: none; padding: 13px; border-radius: 10px;
+    font-size: 15px; font-weight: 700; cursor: pointer; font-family: 'Poppins', sans-serif;
+  }
+  .login-error { color: var(--red); font-size: 12px; margin-top: 8px; display: none; }
+
+  .admin-panel { display: none; }
+  .admin-header {
+    background: linear-gradient(135deg, #1a0a35, #0a1535);
+    border-bottom: 2px solid var(--primary); padding: 14px 16px;
+    display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 50;
+  }
+  .admin-logo { display: flex; align-items: center; gap: 8px; flex: 1; }
+  .admin-logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .admin-logo-text { font-size: 16px; font-weight: 800; color: white; }
+  .admin-logo-text span { color: #a78bfa; }
+  .admin-badge { background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.4); color: var(--red); font-size: 11px; padding: 3px 8px; border-radius: 6px; font-weight: 600; }
+  .logout-btn { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3); color: var(--red); padding: 7px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; font-family: 'Poppins', sans-serif; }
+
+  .stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; padding: 16px; }
+  .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 10px; text-align: center; }
+  .stat-num { font-size: 22px; font-weight: 800; color: #a78bfa; }
+  .stat-label { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+  .admin-tabs { display: flex; background: var(--bg2); border-bottom: 1px solid var(--border); padding: 0 16px; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .admin-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn { padding: 12px 14px; font-size: 13px; font-weight: 600; color: var(--muted); border: none; background: none; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; font-family: 'Poppins', sans-serif; transition: all 0.2s; }
+  .tab-btn.active { color: #a78bfa; border-bottom-color: var(--primary); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .add-section { padding: 0 16px 16px; }
+  .add-form { background: var(--card); border: 1px solid rgba(124,58,237,0.2); border-radius: 16px; padding: 16px; margin-bottom: 20px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form-group { margin-bottom: 12px; }
+
+  label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
+  input, textarea, select {
+    width: 100%; background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; color: var(--text);
+    font-size: 13px; font-family: 'Poppins', sans-serif; outline: none; transition: border-color 0.2s;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--primary); }
+  textarea { resize: vertical; min-height: 70px; }
+  select option { background: var(--bg2); }
+
+  .emoji-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .emoji-pick { width: 36px; height: 36px; background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; }
+  .emoji-pick.selected { border-color: var(--primary); background: rgba(124,58,237,0.2); }
+  .icon-preview { width: 50px; height: 50px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); display: none; margin-top: 8px; }
+
+  .links-section-title { font-size: 13px; font-weight: 700; color: #a78bfa; padding: 10px 0 6px; margin-bottom: 4px; border-top: 1px solid var(--border); margin-top: 4px; display: flex; align-items: center; gap: 6px; }
+
+  .extra-link-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
+  .extra-link-row select { width: 130px; flex-shrink: 0; }
+  .extra-link-row input { flex: 1; }
+  .remove-link-btn { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3); color: var(--red); padding: 8px 10px; border-radius: 8px; font-size: 14px; cursor: pointer; flex-shrink: 0; }
+  .add-link-btn { display: flex; align-items: center; gap: 6px; background: rgba(124,58,237,0.15); border: 1px dashed rgba(124,58,237,0.4); color: #a78bfa; padding: 9px 14px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: 'Poppins', sans-serif; width: 100%; margin-bottom: 12px; justify-content: center; }
+
+  .submit-btn { width: 100%; background: linear-gradient(135deg, var(--primary), var(--primary2)); color: white; border: none; padding: 13px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Poppins', sans-serif; margin-top: 4px; box-shadow: 0 4px 20px rgba(124,58,237,0.3); }
+
+  .apps-list-section { padding: 0 16px 20px; }
+  .app-admin-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; }
+  .admin-app-icon { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; background: linear-gradient(135deg, #1a0a35, #0a1535); flex-shrink: 0; overflow: hidden; }
+  .admin-app-icon img { width: 100%; height: 100%; object-fit: cover; }
+  .admin-app-info { flex: 1; min-width: 0; }
+  .admin-app-name { font-size: 14px; font-weight: 700; color: white; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .admin-app-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .admin-app-links { font-size: 10px; color: var(--accent); margin-top: 3px; }
+  .admin-app-actions { display: flex; gap: 8px; flex-shrink: 0; }
+  .edit-btn { background: rgba(6,182,212,0.15); border: 1px solid rgba(6,182,212,0.3); color: var(--accent); padding: 6px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; font-family: 'Poppins', sans-serif; }
+  .del-btn { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3); color: var(--red); padding: 6px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; font-family: 'Poppins', sans-serif; }
+  .badge-pill { display: inline-block; font-size: 9px; padding: 1px 6px; border-radius: 4px; font-weight: 700; margin-left: 6px; vertical-align: middle; }
+  .empty-admin { text-align: center; padding: 30px; color: var(--muted); font-size: 13px; }
+
+  .dl-main-btn.locked {
+    background: linear-gradient(135deg, #374151, #4b5563) !important;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
+    opacity: 0.6;
+  }
+  .dl-main-btn.locked:active { transform: none !important; }
+  .social-btn.done { opacity: 0.5; pointer-events: none; position: relative; }
+  .social-btn.done::after { content: '✓ Done'; position: absolute; right: 12px; font-size: 11px; font-weight: 700; color: #22c55e; }
+  .unlock-progress { font-size: 11px; color: var(--muted); text-align: center; margin-top: 8px; }
+  .unlock-progress span { color: #a78bfa; font-weight: 700; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.error { background: var(--red); }
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loadingScreen">
+  <div class="loader-icon">⚡</div>
+  <div class="loader-text">S.G APK Loading...</div>
+</div>
+
+<!-- ===== MAIN SITE ===== -->
+<div id="mainSite">
+  <header>
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <div class="logo-icon">⚡</div>
+        <div>
+          <div class="logo-title">S.G <span>APK</span></div>
+          <div class="logo-sub">Free MOD APK Downloads</div>
+        </div>
+      </div>
+      <span class="admin-link" onclick="showAdmin()">⚙️ Admin</span>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-badge">⚡ Updated Daily</div>
+    <h2>Download Latest<br>MOD APKs Free</h2>
+    <p>Premium apps unlocked. Safe & verified.</p>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-n" id="totalApps">0</div><div class="hstat-l">APKs</div></div>
+      <div class="hstat"><div class="hstat-n">100%</div><div class="hstat-l">Free</div></div>
+      <div class="hstat"><div class="hstat-n">Safe</div><div class="hstat-l">Verified</div></div>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search APK name...">
+      <button onclick="searchApps()">🔍</button>
+    </div>
+  </div>
+
+  <div class="apps-section">
+    <div class="sec-title">
+      <h3>📦 All APKs <span class="app-count" id="appCountBadge">0</span></h3>
+    </div>
+    <div class="app-grid" id="appGrid"></div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <footer>
+    © 2024-2026 S.G APK | All Rights Reserved<br>
+    <small style="color:#5050a0;">For educational purposes only</small>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <div class="modal-icon" id="modalIcon"></div>
+        <div>
+          <div class="modal-app-name" id="modalName"></div>
+          <div class="modal-app-desc" id="modalDesc"></div>
+        </div>
+      </div>
+      <div class="modal-stats">
+        <div class="mstat"><div class="mstat-val" id="modalDl"></div><div class="mstat-key">Downloads</div></div>
+        <div class="mstat"><div class="mstat-val" id="modalSize"></div><div class="mstat-key">Size</div></div>
+        <div class="mstat"><div class="mstat-val" id="modalVer"></div><div class="mstat-key">Version</div></div>
+        <div class="mstat"><div class="mstat-val" id="modalRating"></div><div class="mstat-key">Rating</div></div>
+      </div>
+      <div class="extra-links" id="extraLinksBox"></div>
+      <div class="unlock-box" id="unlockBox">
+        <div class="unlock-title">🔒 Download Unlock karein — Neeche follow karein</div>
+        <div class="social-btns" id="socialBtns"></div>
+        <div class="unlock-progress" id="unlockProgress"></div>
+      </div>
+      <button class="dl-main-btn locked" id="dlMainBtn" onclick="triggerDownload()">🔒 Download Locked</button>
+      <button class="close-modal" onclick="closeModal()">✕ Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN ===== -->
+<div id="adminContainer">
+  <div class="login-screen" id="loginScreen">
+    <div class="login-box">
+      <div class="login-logo">⚙️</div>
+      <h2>S.G APK Admin</h2>
+      <p>Enter password to access admin panel</p>
+      <input type="password" class="login-input" id="passwordInput" placeholder="••••••••" onkeypress="if(event.key==='Enter') doLogin()">
+      <button class="login-btn" onclick="doLogin()">🔓 Login</button>
+      <div class="login-error" id="loginError">❌ Wrong password!</div>
+      <div style="margin-top:16px;">
+        <span onclick="showMain()" style="color:#a78bfa;font-size:13px;font-weight:600;cursor:pointer;">← Back to Site</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-panel" id="adminPanel">
+    <div class="admin-header">
+      <div class="admin-logo">
+        <div class="admin-logo-icon">⚡</div>
+        <div><div class="admin-logo-text">S.G <span>APK</span></div></div>
+      </div>
+      <span class="admin-badge">ADMIN</span>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="tab-btn active" id="tabBtnAdd" onclick="switchTab('add',this)">➕ Add App</button>
+      <button class="tab-btn" id="tabBtnManage" onclick="switchTab('manage',this)">📋 Manage</button>
+      <button class="tab-btn" id="tabBtnSettings" onclick="switchTab('settings',this)">⚙️ Settings</button>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num" id="adminTotalApps">0</div><div class="stat-label">Total APKs</div></div>
+      <div class="stat-card"><div class="stat-num" id="adminHotApps">0</div><div class="stat-label">Hot APKs</div></div>
+      <div class="stat-card"><div class="stat-num" id="adminNewApps">0</div><div class="stat-label">New APKs</div></div>
+    </div>
+
+    <!-- ADD TAB -->
+    <div class="tab-content active" id="tab-add">
+      <div class="add-section">
+        <div class="add-form">
+          <div class="form-row">
+            <div class="form-group"><label>App Name *</label><input type="text" id="appName" placeholder="e.g. Free Fire MAX"></div>
+            <div class="form-group"><label>Category *</label><input type="text" id="appCat" placeholder="e.g. Action Game"></div>
+          </div>
+          <div class="form-group"><label>Description</label><textarea id="appDesc" placeholder="Features of this MOD..."></textarea></div>
+          <div class="form-row">
+            <div class="form-group"><label>File Size</label><input type="text" id="appSize" placeholder="e.g. 120 MB"></div>
+            <div class="form-group"><label>Version</label><input type="text" id="appVersion" placeholder="e.g. v2.5.1"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Downloads</label><input type="text" id="appDl" placeholder="e.g. 1M+"></div>
+            <div class="form-group"><label>Rating</label><input type="text" id="appRating" placeholder="e.g. 4.8★"></div>
+          </div>
+          <div class="form-group">
+            <label>Badge Type</label>
+            <select id="appBadge">
+              <option value="mod">MOD</option>
+              <option value="hot">HOT 🔥</option>
+              <option value="new">NEW ✨</option>
+              <option value="free">FREE</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>App Icon (Upload Image)</label>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <label for="iconFileInput" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#7c3aed,#a855f7);color:white;padding:9px 16px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;text-transform:none;letter-spacing:0;margin-bottom:0;">
+                📷 Choose Image
+              </label>
+              <input type="file" id="iconFileInput" accept="image/*" style="display:none;" onchange="handleIconUpload(event)">
+              <span id="iconFileName" style="font-size:12px;color:#7070a0;">No file chosen</span>
+            </div>
+            <input type="hidden" id="appIconUrl">
+            <img id="iconPreview" class="icon-preview" alt="Preview">
+          </div>
+          <div class="form-group">
+            <label>Or Pick Emoji Icon</label>
+            <div class="emoji-row" id="emojiRow"></div>
+          </div>
+
+          <div class="links-section-title">🔗 App Links</div>
+          <div class="form-group"><label>Download Link *</label><input type="url" id="appDlUrl" placeholder="https://...download-link"></div>
+          <div class="form-group"><label>Telegram Link (for unlock)</label><input type="url" id="appTg" placeholder="https://t.me/..."></div>
+          <div class="form-group"><label>YouTube Link</label><input type="url" id="appYt" placeholder="https://youtube.com/..."></div>
+          <div class="form-group"><label>Instagram Link</label><input type="url" id="appIg" placeholder="https://instagram.com/..."></div>
+
+          <div class="links-section-title">➕ Extra Links</div>
+          <div id="extraLinksAdmin"></div>
+          <button class="add-link-btn" onclick="addExtraLinkRow()">+ Add Extra Link</button>
+
+          <button class="submit-btn" id="submitBtn" onclick="submitApp()">➕ Add App to Site</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MANAGE TAB -->
+    <div class="tab-content" id="tab-manage">
+      <div class="apps-list-section" style="padding-top:16px;">
+        <div id="adminAppsList"></div>
+      </div>
+    </div>
+
+    <!-- SETTINGS TAB -->
+    <div class="tab-content" id="tab-settings">
+      <div style="padding:16px;">
+        <div class="add-form">
+          <h3 style="font-size:15px;font-weight:700;color:white;margin-bottom:16px;">⚙️ Change Admin Password</h3>
+          <div class="form-group"><label>New Password</label><input type="password" id="newPass" placeholder="New password"></div>
+          <div class="form-group"><label>Confirm Password</label><input type="password" id="confirmPass" placeholder="Confirm password"></div>
+          <button class="submit-btn" onclick="changePassword()">🔑 Update Password</button>
+        </div>
+        <div class="add-form" style="margin-top:12px;">
+          <h3 style="font-size:15px;font-weight:700;color:white;margin-bottom:16px;">🗑️ Danger Zone</h3>
+          <button class="submit-btn" style="background:linear-gradient(135deg,#ef4444,#dc2626);" onclick="clearAllApps()">🗑️ Delete All Apps</button>
+        </div>
+        <div style="text-align:center;margin-top:16px;">
+          <span onclick="showMain()" style="color:#a78bfa;font-size:13px;font-weight:600;cursor:pointer;">👁️ View Live Site →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Firebase SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getDatabase, ref, onValue, set, remove, get } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDaNVc-vtlTOl_iBP963JQ43-mRpQkEl7I",
+    authDomain: "sgapk-937ce.firebaseapp.com",
+    databaseURL: "https://sgapk-937ce-default-rtdb.firebaseio.com",
+    projectId: "sgapk-937ce",
+    storageBucket: "sgapk-937ce.firebasestorage.app",
+    messagingSenderId: "585523156218",
+    appId: "1:585523156218:web:bbea45e0c5321f80b56543"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  /* ===== GLOBALS ===== */
+  let allApps = [];
+  let currentApp = null;
+  let selectedEmoji = '📱';
+  let editingId = null;
+
+  const ADMIN_PASSWORD_KEY = 'sg_admin_pass';
+  const DEFAULT_PASSWORD = 'shivam2006';
+
+  function getPassword() {
+    return localStorage.getItem(ADMIN_PASSWORD_KEY) || DEFAULT_PASSWORD;
+  }
+
+  /* ===== FIREBASE LOAD ===== */
+  const appsRef = ref(db, 'apps');
+
+  onValue(appsRef, (snapshot) => {
+    const data = snapshot.val();
+    if (data) {
+      allApps = Object.values(data).sort((a,b) => b.id - a.id);
+    } else {
+      allApps = [];
+    }
+    renderApps(allApps);
+    if (document.getElementById('adminPanel').style.display === 'block') {
+      loadAdminData();
+    }
+    document.getElementById('loadingScreen').style.display = 'none';
+    document.getElementById('mainSite').style.display = 'block';
+  });
+
+  /* ===== NAVIGATION ===== */
+  window.showAdmin = function() {
+    document.getElementById('mainSite').style.display = 'none';
+    document.getElementById('adminContainer').style.display = 'block';
+  };
+
+  window.showMain = function() {
+    document.getElementById('adminContainer').style.display = 'none';
+    document.getElementById('mainSite').style.display = 'block';
+  };
+
+  /* ===== RENDER APPS ===== */
+  const LINK_ICONS = { website:'🌐', whatsapp:'💬', facebook:'📘', twitter:'🐦', discord:'🎮', github:'💻', drive:'📁', other:'🔗' };
+  const LINK_LABELS = { website:'Visit Website', whatsapp:'WhatsApp Group', facebook:'Follow on Facebook', twitter:'Follow on Twitter', discord:'Join Discord', github:'GitHub Page', drive:'Google Drive', other:'Open Link' };
+
+  function getBadgeHTML(badge) {
+    const map = { hot:'b-hot', new:'b-new', mod:'b-mod', free:'b-free' };
+    const labels = { hot:'HOT', new:'NEW', mod:'MOD', free:'FREE' };
+    return `<span class="badge ${map[badge]||'b-mod'}">${labels[badge]||'MOD'}</span>`;
+  }
+
+  function renderApps(apps) {
+    const grid = document.getElementById('appGrid');
+    document.getElementById('totalApps').textContent = apps.length + '+';
+    document.getElementById('appCountBadge').textContent = apps.length;
+
+    if (apps.length === 0) {
+      grid.innerHTML = `<div class="empty-state"><div class="empty-icon">📦</div><p>No APKs found.<br>Admin se app add karein.</p></div>`;
+      return;
+    }
+
+    grid.innerHTML = apps.map(app => `
+      <div class="app-card" onclick="openModal('${app.id}')">
+        <div class="card-thumb">
+          ${app.iconUrl ? `<img src="${app.iconUrl}" alt="${app.name}" onerror="this.parentNode.innerHTML='<span class=\\'emoji-icon\\'>${app.icon||'📱'}</span>'">` : `<span class="emoji-icon">${app.icon||'📱'}</span>`}
+          <div class="card-badges">${getBadgeHTML(app.badge)}</div>
+        </div>
+        <div class="card-body">
+          <div class="card-name">${app.name}</div>
+          <div class="card-cat">${app.category}</div>
+          <div class="card-meta">
+            <span class="card-rating">★ ${app.rating||'4.8★'}</span>
+            <span class="card-size">${app.size}</span>
+          </div>
+          <button class="card-dl-btn">⬇ Download</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  window.searchApps = function() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const filtered = allApps.filter(a => a.name.toLowerCase().includes(q) || a.category.toLowerCase().includes(q));
+    renderApps(filtered);
+  };
+
+  document.getElementById('searchInput').addEventListener('input', window.searchApps);
+
+  /* ===== ICON UPLOAD ===== */
+  window.handleIconUpload = function(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const nameEl = document.getElementById('iconFileName');
+    nameEl.textContent = file.name.length > 20 ? file.name.substring(0,18)+'...' : file.name;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const base64 = e.target.result;
+      document.getElementById('appIconUrl').value = base64;
+      const prev = document.getElementById('iconPreview');
+      prev.src = base64;
+      prev.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  };
+
+  window.previewIcon = function() {
+    const url = document.getElementById('appIconUrl').value;
+    const p = document.getElementById('iconPreview');
+    if (url) { p.src = url; p.style.display = 'block'; } else { p.style.display = 'none'; }
+  };
+
+  /* ===== UNLOCK SYSTEM ===== */
+  let socialClicked = {};
+  let requiredSocials = [];
+
+  function updateUnlockStatus() {
+    const dlBtn = document.getElementById('dlMainBtn');
+    const progressEl = document.getElementById('unlockProgress');
+    const clickedCount = requiredSocials.filter(k => socialClicked[k]).length;
+    const total = requiredSocials.length;
+
+    if (total === 0) {
+      // No social links — direct download
+      dlBtn.className = 'dl-main-btn';
+      dlBtn.innerHTML = '⬇️ Download MOD APK';
+      if (progressEl) progressEl.textContent = '';
+      return;
+    }
+
+    if (clickedCount >= total) {
+      dlBtn.className = 'dl-main-btn';
+      dlBtn.innerHTML = '⬇️ Download MOD APK';
+      if (progressEl) progressEl.innerHTML = '✅ Unlocked! Ab download kar sakte hain.';
+    } else {
+      dlBtn.className = 'dl-main-btn locked';
+      dlBtn.innerHTML = '🔒 Download Locked';
+      if (progressEl) progressEl.innerHTML = `<span>${clickedCount}/${total}</span> complete — baaki links pe click karein`;
+    }
+  }
+
+  window.openModal = function(id) {
+    currentApp = allApps.find(a => String(a.id) === String(id));
+    if (!currentApp) return;
+
+    // Reset unlock state
+    socialClicked = {};
+    requiredSocials = [];
+
+    const iconEl = document.getElementById('modalIcon');
+    iconEl.innerHTML = currentApp.iconUrl
+      ? `<img src="${currentApp.iconUrl}" alt="${currentApp.name}" onerror="this.parentNode.textContent='${currentApp.icon||'📱'}'">` 
+      : currentApp.icon || '📱';
+
+    document.getElementById('modalName').textContent = currentApp.name;
+    document.getElementById('modalDesc').textContent = currentApp.description;
+    document.getElementById('modalDl').textContent = currentApp.downloads || '1M+';
+    document.getElementById('modalSize').textContent = currentApp.size;
+    document.getElementById('modalVer').textContent = currentApp.version;
+    document.getElementById('modalRating').textContent = currentApp.rating || '4.8★';
+
+    const extraLinksBox = document.getElementById('extraLinksBox');
+    const extraLinks = currentApp.extraLinks || [];
+    if (extraLinks.length > 0) {
+      extraLinksBox.style.display = 'flex';
+      extraLinksBox.innerHTML = extraLinks.map(link =>
+        `<a href="${link.url}" target="_blank" class="extra-link-btn">
+          <span style="font-size:18px;">${LINK_ICONS[link.type]||'🔗'}</span>
+          <span style="flex:1;">${LINK_LABELS[link.type]||link.type}</span>
+          <span>→</span>
+        </a>`
+      ).join('');
+    } else {
+      extraLinksBox.style.display = 'none';
+    }
+
+    const hasSocial = currentApp.telegram || currentApp.instagram;
+    const unlockBox = document.getElementById('unlockBox');
+    if (hasSocial) {
+      unlockBox.style.display = 'block';
+      let btns = '';
+      if (currentApp.telegram) {
+        requiredSocials.push('telegram');
+        btns += `<a href="${currentApp.telegram}" target="_blank" class="social-btn s-tg" id="social-telegram" onclick="markSocialDone('telegram')">
+          <span class="s-icon">✈️</span><span class="s-text">Join Telegram Channel</span>
+        </a>`;
+      }
+      if (currentApp.youtube) {
+        btns += `<a href="${currentApp.youtube}" target="_blank" class="social-btn s-yt">
+          <span class="s-icon">▶️</span><span class="s-text">Subscribe on YouTube</span>
+        </a>`;
+      }
+      if (currentApp.instagram) {
+        requiredSocials.push('instagram');
+        btns += `<a href="${currentApp.instagram}" target="_blank" class="social-btn s-ig" id="social-instagram" onclick="markSocialDone('instagram')">
+          <span class="s-icon">📸</span><span class="s-text">Follow on Instagram</span>
+        </a>`;
+      }
+      document.getElementById('socialBtns').innerHTML = btns;
+    } else {
+      unlockBox.style.display = 'none';
+    }
+
+    updateUnlockStatus();
+    document.getElementById('modalOverlay').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  };
+
+  window.markSocialDone = function(key) {
+    socialClicked[key] = true;
+    const el = document.getElementById('social-' + key);
+    if (el) el.classList.add('done');
+    setTimeout(updateUnlockStatus, 800);
+  };
+
+  window.closeModal = function() {
+    document.getElementById('modalOverlay').classList.remove('show');
+    document.body.style.overflow = '';
+  };
+
+  window.closeModalOutside = function(e) {
+    if (e.target === document.getElementById('modalOverlay')) window.closeModal();
+  };
+
+  window.triggerDownload = function() {
+    if (!currentApp) return;
+    const dlBtn = document.getElementById('dlMainBtn');
+    if (dlBtn.classList.contains('locked')) {
+      showToast('⚠️ Pehle Telegram join & Instagram follow karein!', true);
+      return;
+    }
+    if (currentApp.downloadUrl && currentApp.downloadUrl !== '#') {
+      window.open(currentApp.downloadUrl, '_blank');
+    } else {
+      alert('Download link not set.');
+    }
+    window.closeModal();
+  };
+
+  /* ===== ADMIN ===== */
+  window.doLogin = function() {
+    const pass = document.getElementById('passwordInput').value;
+    if (pass === getPassword()) {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('adminPanel').style.display = 'block';
+      loadAdminData();
+    } else {
+      document.getElementById('loginError').style.display = 'block';
+      document.getElementById('passwordInput').value = '';
+    }
+  };
+
+  window.logout = function() {
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('adminPanel').style.display = 'none';
+    document.getElementById('passwordInput').value = '';
+    document.getElementById('loginError').style.display = 'none';
+  };
+
+  // Emoji picker
+  const emojis = ['🎮','🎯','🔫','⚔️','🏆','⛏️','🚗','🎵','📺','📱','💰','🃏','🎲','🏏','⚽','🎳','🎪','🔮','💎','🌟'];
+  const emojiRow = document.getElementById('emojiRow');
+  emojis.forEach((e, i) => {
+    const btn = document.createElement('div');
+    btn.className = 'emoji-pick' + (i===3?' selected':'');
+    btn.textContent = e;
+    btn.onclick = () => {
+      document.querySelectorAll('.emoji-pick').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedEmoji = e;
+    };
+    emojiRow.appendChild(btn);
+  });
+
+  window.previewIcon = function() {
+    const url = document.getElementById('appIconUrl').value;
+    const p = document.getElementById('iconPreview');
+    if (url) { p.src = url; p.style.display = 'block'; } else { p.style.display = 'none'; }
+  };
+
+  function loadAdminData() {
+    document.getElementById('adminTotalApps').textContent = allApps.length;
+    document.getElementById('adminHotApps').textContent = allApps.filter(a=>a.badge==='hot').length;
+    document.getElementById('adminNewApps').textContent = allApps.filter(a=>a.badge==='new').length;
+    renderAdminList(allApps);
+  }
+
+  function renderAdminList(apps) {
+    const container = document.getElementById('adminAppsList');
+    if (apps.length === 0) { container.innerHTML = '<div class="empty-admin">📦 No apps yet!</div>'; return; }
+    const badgeMap = { hot:'b-hot', new:'b-new', mod:'b-mod', free:'b-free' };
+    container.innerHTML = apps.map(app => {
+      const extraCount = (app.extraLinks||[]).length;
+      const socialCount = [app.telegram, app.youtube, app.instagram].filter(Boolean).length;
+      const totalLinks = (app.downloadUrl && app.downloadUrl!=='#'?1:0) + socialCount + extraCount;
+      return `
+        <div class="app-admin-card">
+          <div class="admin-app-icon">${app.iconUrl?`<img src="${app.iconUrl}" onerror="this.parentNode.textContent='${app.icon}'">`:app.icon}</div>
+          <div class="admin-app-info">
+            <div class="admin-app-name">${app.name} <span class="badge-pill ${badgeMap[app.badge]||'b-mod'}">${app.badge.toUpperCase()}</span></div>
+            <div class="admin-app-meta">${app.category} • ${app.size} • ${app.version}</div>
+            <div class="admin-app-links">🔗 ${totalLinks} link${totalLinks!==1?'s':''} added</div>
+          </div>
+          <div class="admin-app-actions">
+            <button class="edit-btn" onclick="editApp('${app.id}')">✏️</button>
+            <button class="del-btn" onclick="deleteApp('${app.id}')">🗑️</button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  const LINK_TYPES = ['website','whatsapp','facebook','twitter','discord','github','drive','other'];
+
+  window.addExtraLinkRow = function(type='website', url='') {
+    const container = document.getElementById('extraLinksAdmin');
+    const row = document.createElement('div');
+    row.className = 'extra-link-row';
+    row.innerHTML = `
+      <select>${LINK_TYPES.map(t=>`<option value="${t}"${t===type?' selected':''}>${t.charAt(0).toUpperCase()+t.slice(1)}</option>`).join('')}</select>
+      <input type="url" placeholder="https://..." value="${url}">
+      <button class="remove-link-btn" onclick="this.parentElement.remove()">✕</button>`;
+    container.appendChild(row);
+  };
+
+  function getExtraLinksFromForm() {
+    return [...document.querySelectorAll('#extraLinksAdmin .extra-link-row')].map(row => ({
+      type: row.querySelector('select').value,
+      url: row.querySelector('input').value.trim()
+    })).filter(l => l.url);
+  }
+
+  window.submitApp = async function() {
+    const name = document.getElementById('appName').value.trim();
+    const cat = document.getElementById('appCat').value.trim();
+    if (!name || !cat) { showToast('❌ Name & Category required!', true); return; }
+
+    const appData = {
+      id: editingId || Date.now(),
+      name, category: cat,
+      description: document.getElementById('appDesc').value.trim() || 'MOD Features Unlocked',
+      size: document.getElementById('appSize').value.trim() || '50 MB',
+      version: document.getElementById('appVersion').value.trim() || 'v1.0',
+      rating: document.getElementById('appRating').value.trim() || '4.8★',
+      downloads: document.getElementById('appDl').value.trim() || '1M+',
+      badge: document.getElementById('appBadge').value,
+      icon: selectedEmoji,
+      iconUrl: document.getElementById('appIconUrl').value.trim(),
+      downloadUrl: document.getElementById('appDlUrl').value.trim() || '#',
+      telegram: document.getElementById('appTg').value.trim(),
+      youtube: document.getElementById('appYt').value.trim(),
+      instagram: document.getElementById('appIg').value.trim(),
+      extraLinks: getExtraLinksFromForm(),
+    };
+
+    try {
+      await set(ref(db, 'apps/' + appData.id), appData);
+      showToast(editingId ? '✅ App Updated!' : '✅ App Added to Site!');
+      resetForm();
+      editingId = null;
+      document.getElementById('submitBtn').textContent = '➕ Add App to Site';
+    } catch(e) {
+      showToast('❌ Error: ' + e.message, true);
+    }
+  };
+
+  window.editApp = function(id) {
+    const app = allApps.find(a => String(a.id) === String(id));
+    if (!app) return;
+    editingId = app.id;
+    document.getElementById('appName').value = app.name;
+    document.getElementById('appCat').value = app.category;
+    document.getElementById('appDesc').value = app.description;
+    document.getElementById('appSize').value = app.size;
+    document.getElementById('appVersion').value = app.version;
+    document.getElementById('appRating').value = app.rating;
+    document.getElementById('appDl').value = app.downloads;
+    document.getElementById('appBadge').value = app.badge;
+    document.getElementById('appIconUrl').value = app.iconUrl || '';
+    const prevImg = document.getElementById('iconPreview');
+    if (app.iconUrl) { prevImg.src = app.iconUrl; prevImg.style.display = 'block'; document.getElementById('iconFileName').textContent = 'Saved image'; } else { prevImg.style.display = 'none'; document.getElementById('iconFileName').textContent = 'No file chosen'; }
+    document.getElementById('appDlUrl').value = app.downloadUrl || '';
+    document.getElementById('appTg').value = app.telegram || '';
+    document.getElementById('appYt').value = app.youtube || '';
+    document.getElementById('appIg').value = app.instagram || '';
+    selectedEmoji = app.icon || '📱';
+    document.getElementById('extraLinksAdmin').innerHTML = '';
+    (app.extraLinks||[]).forEach(l => window.addExtraLinkRow(l.type, l.url));
+    document.getElementById('submitBtn').textContent = '💾 Update App';
+    switchTab('add', document.getElementById('tabBtnAdd'));
+    window.scrollTo(0,0);
+  };
+
+  window.deleteApp = async function(id) {
+    if (!confirm('Delete this app?')) return;
+    try {
+      await remove(ref(db, 'apps/' + id));
+      showToast('🗑️ App Deleted!');
+    } catch(e) {
+      showToast('❌ Error!', true);
+    }
+  };
+
+  function resetForm() {
+    ['appName','appCat','appDesc','appSize','appVersion','appRating','appDl','appIconUrl','appDlUrl','appTg','appYt','appIg'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('appBadge').value = 'mod';
+    document.getElementById('iconPreview').style.display = 'none';
+    document.getElementById('iconFileName').textContent = 'No file chosen';
+    document.getElementById('iconFileInput').value = '';
+    document.getElementById('extraLinksAdmin').innerHTML = '';
+    selectedEmoji = '📱';
+    editingId = null;
+  }
+
+  window.clearAllApps = async function() {
+    if (!confirm('Delete ALL apps? Cannot be undone!')) return;
+    try {
+      await remove(ref(db, 'apps'));
+      showToast('🗑️ All apps deleted!');
+    } catch(e) {
+      showToast('❌ Error!', true);
+    }
+  };
+
+  window.changePassword = function() {
+    const np = document.getElementById('newPass').value;
+    const cp = document.getElementById('confirmPass').value;
+    if (!np) { showToast('❌ Enter new password!', true); return; }
+    if (np !== cp) { showToast('❌ Passwords do not match!', true); return; }
+    if (np.length < 6) { showToast('❌ Min 6 characters!', true); return; }
+    localStorage.setItem(ADMIN_PASSWORD_KEY, np);
+    document.getElementById('newPass').value = '';
+    document.getElementById('confirmPass').value = '';
+    showToast('✅ Password changed!');
+  };
+
+  function showToast(msg, isError=false) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast' + (isError?' error':'');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  window.switchTab = function(tab, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.getElementById('tab-'+tab).classList.add('active');
+    if (btn) btn.classList.add('active');
+  };
+</script>
+</body>
+</html>
